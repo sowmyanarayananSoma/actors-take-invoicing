@@ -1,0 +1,37 @@
+{
+  "name": "actors-take-invoice",
+  "version": "1.0.0",
+  "description": "Invoicing tool for Actor's Take Self-Tape Studio",
+  "author": "Soma Narayanan",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "set CSC_IDENTITY_AUTO_DISCOVERY=false && electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.actorstake.invoice",
+    "productName": "Actors Take Invoice",
+    "directories": { "output": "dist" },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "sign": null
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Actors Take Invoice"
+    },
+    "files": ["src/**/*", "node_modules/**/*"],
+    "extraResources": [{ "from": ".env", "to": ".env" }]
+  },
+  "dependencies": {
+    "dotenv": "^16.0.0",
+    "googleapis": "^144.0.0"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  }
+}
